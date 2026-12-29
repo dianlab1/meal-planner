@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Plan your dinners for the week, save recipes and build your grocery list.">
+    <title>Recipe · Dinner Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="icon" href="icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Meals">
+</head>
+<body>
+    <main>
+        <div class="page-bar">
+            <a href="recipes.html" class="back-link">Recipes</a>
+            <button id="edit-recipe" class="text-button">Edit</button>
+        </div>
+
+        <article id="recipe" class="card recipe"></article>
+        <div class="actions">
+            <button id="plan-recipe" class="main-button">Add to a day</button>
+            <button id="shop-recipe" class="main-button quiet">Add to groceries</button>
+            <button id="delete-recipe" class="text-button danger">Delete recipe</button>
+        </div>
+    </main>
+
+    <dialog id="day-sheet" class="sheet" aria-labelledby="day-sheet-title">
+        <header class="sheet-head">
+            <button class="text-button" data-close>Cancel</button>
+            <h2 id="day-sheet-title">Choose a Day</h2>
+        </header>
+        <ul id="day-list" class="group"></ul>
+    </dialog>
+
+    <dialog id="edit-sheet" class="sheet" aria-labelledby="edit-title">
+        <form id="edit-form" novalidate>
+            <header class="sheet-head">
+                <button type="button" class="text-button" data-close>Cancel</button>
+                <h2 id="edit-title">New Recipe</h2>
+                <button id="edit-save" class="text-button strong">Save</button>
+            </header>
+
+            <label class="group-title" for="edit-link">Link (optional)</label>
+            <div class="group field-row">
+                <input type="url" id="edit-link" class="field" placeholder="Paste a recipe link" autocomplete="off">
+                <button type="button" id="edit-fetch" class="small-button">Fetch</button>
+            </div>
+            <p id="edit-status" class="note" role="status"></p>
+
+            <label class="group-title" for="edit-name">Name</label>
+            <div class="group">
+                <input id="edit-name" class="field" placeholder="Chicken curry" autocomplete="off">
+            </div>
+
+            <label class="group-title" for="edit-ingredients">Ingredients, one on each line</label>
+            <div class="group">
+                <textarea id="edit-ingredients" class="field" rows="6" placeholder="2 onions"></textarea>
+            </div>
+
+            <label class="group-title" for="edit-steps">Steps, one on each line</label>
+            <div class="group">
+                <textarea id="edit-steps" class="field" rows="6" placeholder="Chop the onions"></textarea>
+            </div>
+            <p class="note">End a line with a colon to make it a heading, such as "For the sauce:"</p>
+        </form>
+    </dialog>
+
+    <nav class="tab-bar" aria-label="Main">
+        <a href="index.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+            <span>Week</span>
+        </a>
+        <a href="groceries.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h16l-1.4 8.6a2.5 2.5 0 0 1-2.5 2.1H7.9a2.5 2.5 0 0 1-2.5-2.1L4 9.5ZM8 9.5 10.5 4M16 9.5 13.5 4M9.5 13.5v3M14.5 13.5v3"/></svg>
+            <span>Groceries</span>
+        </a>
+        <a href="recipes.html" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.8v13.400c3.5-.3 6.5.2 8.5 1.8 2-1.600 5-2.1 8.5-1.8V4.8C17 4.5 14 5 12 6.5ZM12 6.5V20"/></svg>
+            <span>Recipes</span>
+        </a>
+    </nav>
+
+    <p id="toast" class="toast" role="status"></p>
+
+    <script src="storage.js"></script>
+    <script src="ui.js"></script>
+    <script src="recipe-fetch.js"></script>
+    <script src="recipe-view.js"></script>
+    <script src="recipe-edit.js"></script>
+    <script src="recipe.js"></script>
+</body>
+</html>
