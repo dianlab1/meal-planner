@@ -26,7 +26,7 @@ function showRecipe(container, recipe, headingTag) {
 
   if (recipe.ingredients.length) {
     addTo(text, "h3", "Ingredients");
-    addList(text, "ul", recipe.ingredients);
+    addList(text, "ul", recipe.ingredients.map(toMetric));
   }
 
   if (recipe.sections.length) {
@@ -35,7 +35,7 @@ function showRecipe(container, recipe, headingTag) {
       if (section.title) {
         addTo(text, "h4", section.title);
       }
-      addList(text, "ol", section.steps);
+      addList(text, "ol", section.steps.map(toMetric));
     });
   }
 }

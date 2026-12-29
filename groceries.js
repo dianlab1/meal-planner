@@ -18,6 +18,7 @@ function showItems(container, items) {
   container.replaceChildren();
 
   items.forEach(item => {
+    const name = toMetric(item.text);
     const row = addTo(container, "li", "", "row grocery-row");
     const label = addTo(row, "label");
 
@@ -33,13 +34,13 @@ function showItems(container, items) {
     });
 
     const text = addTo(label, "span", "", "row-text");
-    addTo(text, "span", item.count > 1 ? `${item.text} (× ${item.count})` : item.text, "row-title");
+    addTo(text, "span", item.count > 1 ? `${name} (× ${item.count})` : name, "row-title");
     if (item.from.length) {
       addTo(text, "span", item.from.join(", "), "row-note");
     }
 
     const remove = addTo(row, "button", "", "remove");
-    remove.setAttribute("aria-label", `Remove ${item.text}`);
+    remove.setAttribute("aria-label", `Remove ${name}`);
     remove.addEventListener("click", () => {
       changeList(list => list.filter(other => other.id !== item.id));
     });

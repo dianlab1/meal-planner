@@ -15,6 +15,7 @@ function openEditor(recipe, whenSaved) {
   editSheet.showModal();
 }
 
+// Shows the amounts as they were written, so that saving never loses the original
 function fillEditor(recipe) {
   byId("edit-link").value = recipe.url;
   byId("edit-name").value = recipe.name;
