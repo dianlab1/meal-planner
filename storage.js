@@ -7,6 +7,7 @@
 //   groceryAdded  { recipe key: how many times it was put on the list this week }
 //
 // A recipe is { id, url, name, image, ingredients: [text], sections: [{ title, steps: [text] }] }
+// "rating" (1 to 5) and "notes" are yours, and only kept in savedRecipes.
 // "id" is only there once it is in the Recipes tab. "url" is empty for your own recipes.
 
 const DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
@@ -78,7 +79,7 @@ function saveRecipe(recipe) {
   const all = loadSaved("savedRecipes", []);
   const existing = findSaved(recipe);
   const id = existing ? existing.id : recipe.id || crypto.randomUUID();
-  const saved = { ...recipe, id };
+  const saved = { ...existing, ...recipe, id }; // keeps your rating and notes
 
   save("savedRecipes", existing
     ? all.map(item => (item.id === id ? saved : item))
@@ -98,6 +99,13 @@ function saveRecipe(recipe) {
   }
 
   return saved;
+}
+
+// Saves your rating or notes, such as { rating: 4 }
+function saveReview(id, review) {
+  save("savedRecipes", loadSaved("savedRecipes", []).map(recipe =>
+    recipe.id === id ? { ...recipe, ...review } : recipe
+  ));
 }
 
 function deleteRecipe(id) {

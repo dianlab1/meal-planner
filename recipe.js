@@ -54,7 +54,7 @@ byId("shop-recipe").addEventListener("click", () => {
 });
 
 byId("delete-recipe").addEventListener("click", () => {
-  if (confirm(`Delete "${currentRecipe().name}" from your recipes?`)) {
+  if (confirm(`Delete "${currentRecipe().name}" from your recipes? Your rating and notes are deleted too.`)) {
     deleteRecipe(id);
     window.location.replace("recipes.html");
   }

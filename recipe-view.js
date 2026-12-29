@@ -18,6 +18,12 @@ function showRecipe(container, recipe, headingTag) {
     source.setAttribute("aria-label", `Open the original recipe on ${siteName(recipe.url)}`);
   }
 
+  // Your review comes first, so you see it before you start cooking
+  const saved = findSaved(recipe);
+  if (saved) {
+    showReview(text, saved);
+  }
+
   if (recipe.ingredients.length) {
     addTo(text, "h3", "Ingredients");
     addList(text, "ul", recipe.ingredients);
@@ -32,6 +38,58 @@ function showRecipe(container, recipe, headingTag) {
       addList(text, "ol", section.steps);
     });
   }
+}
+
+// Your rating and notes. Both save by themselves.
+function showReview(parent, saved) {
+  const review = addTo(parent, "section", "", "review");
+
+  const stars = addTo(review, "fieldset", "", "stars");
+  addTo(stars, "legend", "My rating");
+
+  for (let value = 1; value <= 5; value++) {
+    const label = addTo(stars, "label", "", "star");
+    const input = addTo(label, "input");
+    input.type = "radio";
+    input.name = "rating";
+    input.value = value;
+    input.checked = value === saved.rating;
+    input.setAttribute("aria-label", value === 1 ? "1 star" : `${value} stars`);
+    input.addEventListener("change", () => {
+      saveReview(saved.id, { rating: value });
+      clear.hidden = false;
+    });
+  }
+
+  const clear = addTo(stars, "button", "Clear", "text-button");
+  clear.type = "button";
+  clear.setAttribute("aria-label", "Clear rating");
+  clear.hidden = !saved.rating;
+  clear.addEventListener("click", () => {
+    saveReview(saved.id, { rating: 0 });
+    stars.querySelectorAll("input").forEach(input => {
+      input.checked = false;
+    });
+    clear.hidden = true;
+    stars.querySelector("input").focus();
+  });
+
+  const label = addTo(review, "label", "My notes", "notes-label");
+  const notes = addTo(label, "textarea");
+  notes.rows = 2;
+  notes.placeholder = "What did you change? What will you do next time?";
+  notes.value = saved.notes || "";
+  notes.addEventListener("input", () => {
+    saveReview(saved.id, { notes: notes.value });
+    fitHeight(notes);
+  });
+  fitHeight(notes);
+}
+
+// Grows a text box so that all of its text shows
+function fitHeight(box) {
+  box.style.height = "auto";
+  box.style.height = `${box.scrollHeight}px`;
 }
 
 function addList(parent, tag, items) {
@@ -71,6 +129,12 @@ function showRecipeRows(list, recipes, makeRow) {
     const text = addTo(row, "span", "", "row-text");
     addTo(text, "span", recipe.name || "Recipe", "row-title");
     addTo(text, "span", isWebLink(recipe.url) ? siteName(recipe.url) : "My recipe", "row-note");
+    if (recipe.rating) {
+      const stars = addTo(text, "span", "★".repeat(recipe.rating), "row-stars");
+      addTo(stars, "span", "★".repeat(5 - recipe.rating), "off");
+      stars.setAttribute("role", "img");
+      stars.setAttribute("aria-label", `Rated ${recipe.rating} out of 5`);
+    }
     addTo(row, "span", "", "chevron");
   });
 }

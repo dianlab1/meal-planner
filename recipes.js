@@ -4,7 +4,7 @@ function showRecipes() {
   const all = savedByName();
   const words = search.value.trim().toLowerCase();
   const found = all.filter(recipe =>
-    [recipe.name, ...recipe.ingredients].some(text => text.toLowerCase().includes(words))
+    [recipe.name, recipe.notes || "", ...recipe.ingredients].some(text => text.toLowerCase().includes(words))
   );
 
   showRecipeRows(byId("recipe-list"), found, (item, recipe) => {
