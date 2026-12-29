@@ -1,5 +1,28 @@
+@font-face {
+    font-family: 'Newsreader';
+    src: url('fonts/newsreader-latin-wght-normal.woff2') format('woff2');
+    font-weight: 200 800;
+    font-display: swap;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Shows where you are when using a keyboard */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #b5602f;
+    outline-offset: 2px;
+}
+
 body {
-    margin: 0;
+    max-width: 640px;
+    margin: 0 auto;
     font-family: system-ui, sans-serif;
     background-color: #f7f2ea;
     padding: 28px 16px;
@@ -14,7 +37,7 @@ body {
 
 .container p {
     font-size: 14px;
-    color: #8a7d6c;
+    color: #6f6353;
     margin: 4px 0 0;
 }
 
@@ -26,16 +49,30 @@ body {
 }
 
 .day-row {
-    background-color: #ffff;
+    background-color: #fff;
     border: 1px solid #efe6d8;
     border-radius: 16px;
     box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.06);
-    padding: 14px 16px;
-    min-height: 44px;
+    padding: 6px 4px 6px 16px;
+    min-height: 76px;
     display: flex;
     align-items: center;
     gap: 12px;
     cursor: pointer;
+}
+
+.day-row:focus-within {
+    border-color: #b5602f;
+}
+
+/* Today's dinner stands out */
+.day-row.today {
+    border: 2px solid #b5602f;
+}
+
+.day-row.today .day-name {
+    color: #a04f22;
+    font-weight: 600;
 }
 
 .day-row:active {
@@ -53,15 +90,31 @@ body {
 .day-input {
     border: none;
     background: transparent;
-    font-size: 15px;
+    font-size: 16px;
     color: #453c33;
     flex: 1;
+    min-width: 0;
+    min-height: 44px;
     outline: none;
 }
 
 .chevron {
     flex-shrink: 0;
-    color: #c9a888;
+    color: #a04f22;
+    font-size: 22px;
+    text-decoration: none;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* A day with a saved recipe */
+.day-row.has-recipe .chevron {
+    font-family: 'Newsreader', serif;
+    font-size: 14px;
+    width: 64px;
 }
 
 .back-link {
@@ -69,7 +122,7 @@ body {
     align-items: center;
     gap: 6px;
     font-size: 14px;
-    color: #8a7d6c;
+    color: #6f6353;
     min-height: 44px;
     text-decoration: none;
 }
@@ -89,7 +142,7 @@ body {
     font-size: 12px;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: #b7ac9c;
+    color: #6f6353;
     margin-bottom: 4px;
 }
 
@@ -104,27 +157,30 @@ body {
     outline: none;
 }
 
+.meal-input:focus,
+#link-input:focus {
+    border-bottom-color: #b5602f;
+}
+
 #clear-btn {
     font-family: 'Newsreader', serif;
-    font-size: 12px;
+    font-size: 14px;
     color: #2b241d;
-    width: 100px;
     flex-shrink: 0;
-    background-color: #ffff;
+    background-color: #fff;
     border: 1px solid #efe6d8;
     border-radius: 16px;
     box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.06);
     padding: 14px 16px;
-    min-height: 40px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
+    min-height: 44px;
     cursor: pointer;
 }
 
 .row {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 12px;
 }
 
 .recipe-link {
@@ -132,7 +188,7 @@ body {
     border-radius: 14px;
     padding: 22px;
     text-align: center;
-    color: #b7ac9c;
+    color: #6f6353;
     font-size: 13.5px;
 }
 
@@ -142,13 +198,13 @@ body {
     border-radius: 14px;
     padding: 22px;
     text-align: center;
-    color: #b7ac9c;
+    color: #6f6353;
     font-size: 13.5px;
 }
 
 #recipe-heading {
     font-family: 'Newsreader', serif;
-    font-size: 34px;
+    font-size: 24px;
     color: #2b241d;
     margin: 10px 0 12px;
 }
@@ -166,25 +222,54 @@ body {
 
 #get-details {
     font-family: 'Newsreader', serif;
-    font-size: 20px;
-    color: #2b241d;
-    width: 80px;
+    font-size: 18px;
+    color: #fff;
     flex-shrink: 0;
-    background-color: #ffff;
-    border: 1px solid #efe6d8;
+    background-color: #a04f22;
+    border: none;
     border-radius: 16px;
     box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.06);
-    padding: 16px 16px;
-    min-height: 40px;
+    padding: 10px 20px;
+    min-height: 44px;
+    cursor: pointer;
+}
+
+#get-details:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.link-row {
     display: flex;
     align-items: center;
     gap: 12px;
-    cursor: pointer;
+}
+
+#recipe-status {
+    font-size: 15px;
+    margin: 0;
+}
+
+#recipe-status:not(:empty) {
+    margin-top: 14px;
 }
 
 #recipeResult {
     text-align: left;
-    margin-top: 20px;
+    overflow-wrap: anywhere;
+}
+
+#recipeResult h2 {
+    font-family: 'Newsreader', serif;
+    font-size: 24px;
+    color: #2b241d;
+    margin: 0;
+}
+
+#recipeResult a {
+    display: inline-block;
+    padding: 12px 0;
+    color: #a04f22;
 }
 
 #recipeResult h3 {
@@ -199,10 +284,16 @@ body {
     margin: 0;
     padding-left: 20px;
     color: #453c33;
-    font-size: 14.5px;
+    font-size: 16px;
     line-height: 1.6;
 }
 
 #recipeResult li {
     margin-bottom: 6px;
+}
+
+#recipeResult h4 {
+    font-size: 15px;
+    color: #2b241d;
+    margin: 14px 0 6px;
 }
