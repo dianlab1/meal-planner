@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Plan your dinners for the week, save recipes and build your grocery list.">
+    <title>Groceries · Dinner Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="icon" href="icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Meals">
+</head>
+<body>
+    <main>
+        <header class="page-head">
+            <h1>Groceries</h1>
+            <button id="clear-list" class="text-button">Clear</button>
+        </header>
+
+        <form id="add-form" class="group field-row">
+            <input id="add-input" class="field" placeholder="Add an item" aria-label="Add an item" autocomplete="off" enterkeyhint="done">
+            <button class="small-button">Add</button>
+        </form>
+
+        <button id="add-week" class="main-button quiet">Add this week's ingredients</button>
+
+        <div id="empty" class="empty">
+            <h2>Nothing to buy yet</h2>
+            <p>Add items yourself, or bring in the ingredients of every recipe in your week.</p>
+        </div>
+
+        <section id="to-buy-section">
+            <h2 class="group-title" id="to-buy-title">To buy</h2>
+            <ul id="to-buy" class="group" aria-labelledby="to-buy-title"></ul>
+        </section>
+
+        <section id="done-section">
+            <div class="group-title-row">
+                <h2 class="group-title" id="done-title">In the basket</h2>
+                <button id="remove-done" class="text-button">Remove</button>
+            </div>
+            <ul id="done" class="group" aria-labelledby="done-title"></ul>
+        </section>
+    </main>
+
+    <nav class="tab-bar" aria-label="Main">
+        <a href="index.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+            <span>Week</span>
+        </a>
+        <a href="groceries.html" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h16l-1.4 8.6a2.5 2.5 0 0 1-2.5 2.1H7.9a2.5 2.5 0 0 1-2.5-2.1L4 9.5ZM8 9.5 10.5 4M16 9.5 13.5 4M9.5 13.5v3M14.5 13.5v3"/></svg>
+            <span>Groceries</span>
+        </a>
+        <a href="recipes.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.8v13.400c3.5-.3 6.5.2 8.5 1.8 2-1.600 5-2.1 8.5-1.8V4.8C17 4.5 14 5 12 6.5ZM12 6.5V20"/></svg>
+            <span>Recipes</span>
+        </a>
+    </nav>
+
+    <p id="toast" class="toast" role="status"></p>
+
+    <script src="storage.js"></script>
+    <script src="ui.js"></script>
+    <script src="groceries.js"></script>
+</body>
+</html>

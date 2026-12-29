@@ -1,7 +1,7 @@
 // Pages load from the internet first, so a new version shows up by itself.
 // The saved copy is used when there is no connection, or a very slow one.
 const CACHE_PREFIX = "meal-planner-cache-";
-const CACHE_NAME = CACHE_PREFIX + "v2.0";
+const CACHE_NAME = CACHE_PREFIX + "v3.0";
 const SLOW_AFTER = 3000;
 
 // After one slow answer, the page's other files come straight from the saved copy for a moment
@@ -11,14 +11,23 @@ let slowUntil = 0;
 const FILES = [
   "index.html",
   "day.html",
+  "groceries.html",
+  "recipes.html",
+  "recipe.html",
   "style.css",
   "storage.js",
-  "script.js",
+  "ui.js",
+  "recipe-fetch.js",
+  "recipe-view.js",
+  "recipe-edit.js",
+  "week.js",
   "day.js",
+  "groceries.js",
+  "recipes.js",
+  "recipe.js",
   "manifest.json",
   "icon-192.png",
-  "icon-512.png",
-  "fonts/newsreader-latin-wght-normal.woff2"
+  "icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {

@@ -2,74 +2,108 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Plan your dinners for the week and keep the recipes with them.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Plan your dinners for the week, save recipes and build your grocery list.">
     <title>Dinner Planner</title>
     <link rel="stylesheet" href="style.css">
-
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#b5602f">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
     <link rel="apple-touch-icon" href="icon-192.png">
     <link rel="icon" href="icon-192.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Meals">
 </head>
-
 <body>
+    <main>
+        <header class="page-head">
+            <h1>This Week</h1>
+            <button id="clear-btn" class="text-button">Next Week</button>
+        </header>
 
-    <div class="container">
-        <div class="row">
-            <div class="left-thing">
-                <h1>Dinner Planner</h1>
-                <p>Plan your dinners for the week!</p> 
-            </div>
-            <div class="right-thing">
-                <button id="clear-btn">Next Week</button>
-            </div>
-        </div>
-    </div>
+        <a id="tonight" class="tonight">
+            <img id="tonight-image" alt="" referrerpolicy="no-referrer" hidden>
+            <span class="tonight-text">
+                <span id="tonight-label" class="tonight-label"></span>
+                <span id="tonight-meal" class="tonight-meal"></span>
+                <span id="tonight-hint" class="tonight-hint"></span>
+            </span>
+        </a>
 
-    <div class="day-list">
-        <div class="day-row" data-day="monday">
-            <label class="day-name" for="meal-monday">Monday</label>
-            <input class="day-input" id="meal-monday" data-day="monday" placeholder="Add a meal..." autocomplete="off">
-            <a class="chevron" href="day.html?day=monday" aria-label="Open Monday">›</a> 
-        </div>
-        <div class="day-row" data-day="tuesday">
-            <label class="day-name" for="meal-tuesday">Tuesday</label>
-            <input class="day-input" id="meal-tuesday" data-day="tuesday" placeholder="Add a meal..." autocomplete="off">
-            <a class="chevron" href="day.html?day=tuesday" aria-label="Open Tuesday">›</a>
-        </div>
-        <div class="day-row" data-day="wednesday">
-            <label class="day-name" for="meal-wednesday">Wednesday</label>
-            <input class="day-input" id="meal-wednesday" data-day="wednesday" placeholder="Add a meal..." autocomplete="off">
-            <a class="chevron" href="day.html?day=wednesday" aria-label="Open Wednesday">›</a>
-        </div>
-        <div class="day-row" data-day="thursday">
-            <label class="day-name" for="meal-thursday">Thursday</label>
-            <input class="day-input" id="meal-thursday" data-day="thursday" placeholder="Add a meal..." autocomplete="off">
-            <a class="chevron" href="day.html?day=thursday" aria-label="Open Thursday">›</a>
-        </div>
-        <div class="day-row" data-day="friday">
-            <label class="day-name" for="meal-friday">Friday</label>
-            <input class="day-input" id="meal-friday" data-day="friday" placeholder="Add a meal..." autocomplete="off">
-            <a class="chevron" href="day.html?day=friday" aria-label="Open Friday">›</a>
-        </div>
-        <div class="day-row" data-day="saturday">
-            <label class="day-name" for="meal-saturday">Saturday</label>
-            <input class="day-input" id="meal-saturday" data-day="saturday" placeholder="Add a meal..." autocomplete="off">
-            <a class="chevron" href="day.html?day=saturday" aria-label="Open Saturday">›</a>
-        </div>
-        <div class="day-row" data-day="sunday">
-            <label class="day-name" for="meal-sunday">Sunday</label>
-            <input class="day-input" id="meal-sunday" data-day="sunday" placeholder="Add a meal..." autocomplete="off">
-            <a class="chevron" href="day.html?day=sunday" aria-label="Open Sunday">›</a>
-        </div>
-    </div>
+        <ul class="group">
+            <li class="row day-row" data-day="monday">
+                <div class="day-text">
+                    <label class="day-name" for="meal-monday">Monday</label>
+                    <input class="day-input" id="meal-monday" placeholder="Add a meal" autocomplete="off">
+                </div>
+                <a class="row-link" href="day.html?day=monday" aria-label="Open Monday"><span class="chevron"></span></a>
+            </li>
+            <li class="row day-row" data-day="tuesday">
+                <div class="day-text">
+                    <label class="day-name" for="meal-tuesday">Tuesday</label>
+                    <input class="day-input" id="meal-tuesday" placeholder="Add a meal" autocomplete="off">
+                </div>
+                <a class="row-link" href="day.html?day=tuesday" aria-label="Open Tuesday"><span class="chevron"></span></a>
+            </li>
+            <li class="row day-row" data-day="wednesday">
+                <div class="day-text">
+                    <label class="day-name" for="meal-wednesday">Wednesday</label>
+                    <input class="day-input" id="meal-wednesday" placeholder="Add a meal" autocomplete="off">
+                </div>
+                <a class="row-link" href="day.html?day=wednesday" aria-label="Open Wednesday"><span class="chevron"></span></a>
+            </li>
+            <li class="row day-row" data-day="thursday">
+                <div class="day-text">
+                    <label class="day-name" for="meal-thursday">Thursday</label>
+                    <input class="day-input" id="meal-thursday" placeholder="Add a meal" autocomplete="off">
+                </div>
+                <a class="row-link" href="day.html?day=thursday" aria-label="Open Thursday"><span class="chevron"></span></a>
+            </li>
+            <li class="row day-row" data-day="friday">
+                <div class="day-text">
+                    <label class="day-name" for="meal-friday">Friday</label>
+                    <input class="day-input" id="meal-friday" placeholder="Add a meal" autocomplete="off">
+                </div>
+                <a class="row-link" href="day.html?day=friday" aria-label="Open Friday"><span class="chevron"></span></a>
+            </li>
+            <li class="row day-row" data-day="saturday">
+                <div class="day-text">
+                    <label class="day-name" for="meal-saturday">Saturday</label>
+                    <input class="day-input" id="meal-saturday" placeholder="Add a meal" autocomplete="off">
+                </div>
+                <a class="row-link" href="day.html?day=saturday" aria-label="Open Saturday"><span class="chevron"></span></a>
+            </li>
+            <li class="row day-row" data-day="sunday">
+                <div class="day-text">
+                    <label class="day-name" for="meal-sunday">Sunday</label>
+                    <input class="day-input" id="meal-sunday" placeholder="Add a meal" autocomplete="off">
+                </div>
+                <a class="row-link" href="day.html?day=sunday" aria-label="Open Sunday"><span class="chevron"></span></a>
+            </li>
+        </ul>
+    </main>
 
-<script src="storage.js"></script>
-<script src="script.js"></script>
+    <nav class="tab-bar" aria-label="Main">
+        <a href="index.html" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+            <span>Week</span>
+        </a>
+        <a href="groceries.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h16l-1.4 8.6a2.5 2.5 0 0 1-2.5 2.1H7.9a2.5 2.5 0 0 1-2.5-2.1L4 9.5ZM8 9.5 10.5 4M16 9.5 13.5 4M9.5 13.5v3M14.5 13.5v3"/></svg>
+            <span>Groceries</span>
+        </a>
+        <a href="recipes.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.8v13.400c3.5-.3 6.5.2 8.5 1.8 2-1.600 5-2.1 8.5-1.8V4.8C17 4.5 14 5 12 6.5ZM12 6.5V20"/></svg>
+            <span>Recipes</span>
+        </a>
+    </nav>
 
+    <p id="toast" class="toast" role="status"></p>
+
+    <script src="storage.js"></script>
+    <script src="ui.js"></script>
+    <script src="week.js"></script>
 </body>
-
 </html>
