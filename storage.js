@@ -122,9 +122,9 @@ function recipeKey(recipe) {
 function addGroceries(texts, from) {
   const list = loadSaved("groceries", []);
 
-  texts.forEach(text => {
+  texts.map(toMetric).forEach(text => {
     // The same line from two recipes becomes one item with a count
-    const same = list.find(item => !item.done && item.text.toLowerCase() === text.toLowerCase());
+    const same = list.find(item => !item.done && toMetric(item.text).toLowerCase() === text.toLowerCase());
 
     if (same) {
       same.count += 1;

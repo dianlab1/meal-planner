@@ -1,7 +1,7 @@
 // Pages load from the internet first, so a new version shows up by itself.
 // The saved copy is used when there is no connection, or a very slow one.
 const CACHE_PREFIX = "meal-planner-cache-";
-const CACHE_NAME = CACHE_PREFIX + "v3.1";
+const CACHE_NAME = CACHE_PREFIX + "v3.2";
 const SLOW_AFTER = 3000;
 
 // After one slow answer, the page's other files come straight from the saved copy for a moment
@@ -17,6 +17,7 @@ const FILES = [
   "style.css",
   "storage.js",
   "ui.js",
+  "metric.js",
   "recipe-fetch.js",
   "recipe-view.js",
   "recipe-edit.js",
