@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DinnerPlanner</title>
+    <meta name="description" content="Plan your dinners for the week and keep the recipes with them.">
+    <title>Dinner Planner</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
 
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#b5602f">
@@ -31,43 +31,44 @@
 
     <div class="day-list">
         <div class="day-row" data-day="monday">
-            <div class="day-name">Monday</div>
-            <input class="day-input" data-day="monday" placeholder="Add a meal...">  
-            <span class="chevron">›</span> 
+            <label class="day-name" for="meal-monday">Monday</label>
+            <input class="day-input" id="meal-monday" data-day="monday" placeholder="Add a meal..." autocomplete="off">
+            <a class="chevron" href="day.html?day=monday" aria-label="Open Monday">›</a> 
         </div>
         <div class="day-row" data-day="tuesday">
-            <div class="day-name">Tuesday</div>
-            <input class="day-input" data-day="tuesday" placeholder="Add a meal...">
-            <span class="chevron">›</span>
+            <label class="day-name" for="meal-tuesday">Tuesday</label>
+            <input class="day-input" id="meal-tuesday" data-day="tuesday" placeholder="Add a meal..." autocomplete="off">
+            <a class="chevron" href="day.html?day=tuesday" aria-label="Open Tuesday">›</a>
         </div>
         <div class="day-row" data-day="wednesday">
-            <div class="day-name">Wednesday</div>
-            <input class="day-input" data-day="wednesday" placeholder="Add a meal...">
-            <span class="chevron">›</span>
+            <label class="day-name" for="meal-wednesday">Wednesday</label>
+            <input class="day-input" id="meal-wednesday" data-day="wednesday" placeholder="Add a meal..." autocomplete="off">
+            <a class="chevron" href="day.html?day=wednesday" aria-label="Open Wednesday">›</a>
         </div>
         <div class="day-row" data-day="thursday">
-            <div class="day-name">Thursday</div>
-            <input class="day-input" data-day="thursday" placeholder="Add a meal...">
-            <span class="chevron">›</span>
+            <label class="day-name" for="meal-thursday">Thursday</label>
+            <input class="day-input" id="meal-thursday" data-day="thursday" placeholder="Add a meal..." autocomplete="off">
+            <a class="chevron" href="day.html?day=thursday" aria-label="Open Thursday">›</a>
         </div>
         <div class="day-row" data-day="friday">
-            <div class="day-name">Friday</div>
-            <input class="day-input" data-day="friday" placeholder="Add a meal...">
-            <span class="chevron">›</span>
+            <label class="day-name" for="meal-friday">Friday</label>
+            <input class="day-input" id="meal-friday" data-day="friday" placeholder="Add a meal..." autocomplete="off">
+            <a class="chevron" href="day.html?day=friday" aria-label="Open Friday">›</a>
         </div>
         <div class="day-row" data-day="saturday">
-            <div class="day-name">Saturday</div>
-            <input class="day-input" data-day="saturday" placeholder="Add a meal...">
-            <span class="chevron">›</span>
+            <label class="day-name" for="meal-saturday">Saturday</label>
+            <input class="day-input" id="meal-saturday" data-day="saturday" placeholder="Add a meal..." autocomplete="off">
+            <a class="chevron" href="day.html?day=saturday" aria-label="Open Saturday">›</a>
         </div>
         <div class="day-row" data-day="sunday">
-            <div class="day-name">Sunday</div>
-            <input class="day-input" data-day="sunday" placeholder="Add a meal...">
-            <span class="chevron">›</span>
+            <label class="day-name" for="meal-sunday">Sunday</label>
+            <input class="day-input" id="meal-sunday" data-day="sunday" placeholder="Add a meal..." autocomplete="off">
+            <a class="chevron" href="day.html?day=sunday" aria-label="Open Sunday">›</a>
         </div>
     </div>
 
-<script src="script.js"></script>    
+<script src="storage.js"></script>
+<script src="script.js"></script>
 
 </body>
 

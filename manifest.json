@@ -1,6 +1,8 @@
 {
+    "id": "/meal-planner/index.html",
     "name": "Dinner Planner",
     "short_name": "Meals",
+    "description": "Plan your dinners for the week and keep the recipes with them.",
     "start_url": "index.html",
     "display": "standalone",
     "background_color": "#f7f2ea",
@@ -15,6 +17,12 @@
       "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
