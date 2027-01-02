@@ -23,14 +23,26 @@ async function fetchRecipe(url, showStatus) {
 
   const stop = new AbortController();
   const giveUp = setTimeout(() => stop.abort(), 90000);
-  const failed = "Something went wrong fetching that recipe. Please try again.";
+  const site = socialSite(url);
+  const failed = site
+    ? `We couldn't read this ${site} post. Copy its caption, then tap Paste a caption.`
+    : "Something went wrong fetching that recipe. Please try again.";
 
   try {
     const response = await fetch(SERVER + encodeURIComponent(url), { signal: stop.signal });
     const data = await response.json();
 
     if (!response.ok) {
-      throw new RecipeError((data && data.error) || failed);
+      // For a post, pasting the caption helps whatever went wrong
+      throw new RecipeError((!site && data && data.error) || failed);
+    }
+
+    if (site) {
+      const recipe = recipeFromCaption(data && data.caption, url);
+      if (!recipe) {
+        throw new RecipeError("There's no recipe in this post's caption. It may only be in the video or the comments.");
+      }
+      return recipe;
     }
 
     const recipe = readRecipe(data, url);
@@ -48,6 +60,28 @@ async function fetchRecipe(url, showStatus) {
     clearTimeout(slowMessage);
     clearTimeout(giveUp);
   }
+}
+
+function socialSite(url) {
+  const host = isWebLink(url) ? new URL(url).hostname : "";
+  if (/(^|\.)(instagram\.com|instagr\.am)$/.test(host)) {
+    return "Instagram";
+  }
+  return /(^|\.)tiktok\.com$/.test(host) ? "TikTok" : "";
+}
+
+// Posts get no photo, because the addresses of their photos stop working after a while
+function recipeFromCaption(caption, url) {
+  const recipe = readCaption(caption || "");
+  return recipe && { ...recipe, url, name: recipe.name || "My recipe", image: "" };
+}
+
+// Tells when a caption held only a part of the recipe
+function missingPart(recipe) {
+  if (!recipe.sections.length) {
+    return "The caption only has the ingredients. The steps may be in the video.";
+  }
+  return recipe.ingredients.length ? "" : "The caption only has the steps. The ingredients may be in the video.";
 }
 
 function isWebLink(text) {

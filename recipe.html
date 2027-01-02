@@ -48,9 +48,12 @@
             </header>
 
             <label class="group-title" for="edit-link">Link (optional)</label>
-            <div class="group field-row">
-                <input type="url" id="edit-link" class="field" placeholder="Paste a recipe link" autocomplete="off">
-                <button type="button" id="edit-fetch" class="small-button">Fetch</button>
+            <div class="group">
+                <div class="field-row">
+                    <input type="url" id="edit-link" class="field" placeholder="Paste a recipe link" autocomplete="off">
+                    <button type="button" id="edit-fetch" class="small-button">Fetch</button>
+                </div>
+                <button type="button" id="edit-caption" class="row row-button">Paste a caption</button>
             </div>
             <p id="edit-status" class="note" role="status"></p>
 
@@ -92,7 +95,9 @@
     <script src="metric.js"></script>
     <script src="storage.js"></script>
     <script src="ui.js"></script>
+    <script src="caption.js"></script>
     <script src="recipe-fetch.js"></script>
+    <script src="caption-sheet.js"></script>
     <script src="recipe-view.js"></script>
     <script src="recipe-edit.js"></script>
     <script src="recipe.js"></script>
