@@ -33,8 +33,17 @@ function start() {
 
   byId("choose-saved").addEventListener("click", openSavedSheet);
 
+  byId("paste-caption").addEventListener("click", () => {
+    const link = linkInput.value.trim();
+    openCaptionSheet(socialSite(link) ? link : "", recipe => {
+      useNewRecipe(recipe);
+      statusText.textContent = missingPart(recipe);
+    });
+  });
+
   byId("save-recipe").addEventListener("click", () => {
-    saveRecipe(recipeForDay(day));
+    // Planning the saved copy connects the two, also when there is no link
+    planRecipe(day, saveRecipe(recipeForDay(day)));
     showDayRecipe();
     showToast("Saved to Recipes");
   });
@@ -72,6 +81,14 @@ function showDayRecipe() {
   showRecipe(byId("recipeResult"), recipe, "h2");
 }
 
+function useNewRecipe(recipe) {
+  planRecipe(day, recipe);
+  if (!mealInput.value.trim() && recipe.name) {
+    saveForDay("meals", day, recipe.name);
+  }
+  showDay();
+}
+
 async function fetchForDay() {
   const url = linkInput.value.trim();
   let message = "";
@@ -89,11 +106,8 @@ async function fetchForDay() {
     });
 
     if (stillWanted()) {
-      planRecipe(day, recipe);
-      if (!mealInput.value.trim() && recipe.name) {
-        saveForDay("meals", day, recipe.name);
-      }
-      showDay();
+      useNewRecipe(recipe);
+      message = socialSite(url) ? missingPart(recipe) : "";
     }
   } catch (error) {
     message = error.message;

@@ -68,7 +68,7 @@ byId("edit-fetch").addEventListener("click", async () => {
     if (stillWanted()) {
       editing = { ...recipe, id: target.id };
       fillEditor(editing);
-      status.textContent = "";
+      status.textContent = socialSite(url) ? missingPart(recipe) : "";
     }
   } catch (error) {
     if (stillWanted()) {
@@ -77,6 +77,17 @@ byId("edit-fetch").addEventListener("click", async () => {
   }
 
   button.disabled = false;
+});
+
+byId("edit-caption").addEventListener("click", () => {
+  const link = byId("edit-link").value.trim();
+
+  openCaptionSheet(link, recipe => {
+    const name = byId("edit-name").value.trim() || recipe.name; // keeps a name you already typed
+    editing = { ...recipe, name, id: editing.id, image: editing.image };
+    fillEditor(editing);
+    byId("edit-status").textContent = missingPart(recipe);
+  });
 });
 
 byId("edit-link").addEventListener("input", () => {
